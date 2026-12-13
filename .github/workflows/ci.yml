@@ -140,7 +140,7 @@ jobs:
         run: diff-cover coverage.xml --compare-branch=origin/${{ github.base_ref }} --fail-under=100
 
       - name: Publish test results
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525  # v3.3.1
         if: always()
         with:
           name: pytest results
@@ -187,7 +187,7 @@ jobs:
         run: bandit -c pyproject.toml -r . -f sarif -o bandit.sarif -q
 
       - name: Upload bandit SARIF
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         if: always()
         with:
           sarif_file: bandit.sarif
@@ -198,7 +198,7 @@ jobs:
         run: semgrep scan --config=.semgrep.yml --error --quiet --sarif-output=semgrep.sarif
 
       - name: Upload semgrep SARIF
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370  # v4.39.1
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         if: always()
         with:
           sarif_file: semgrep.sarif
